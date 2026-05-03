@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A股涨停复盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>A股涨停复盘</h1>
+      <div class="header-right">
+        <div class="date-nav">
+          <button id="prev-day" title="前一交易日">◀</button>
+          <select id="date-select"></select>
+          <button id="next-day" title="后一交易日">▶</button>
+        </div>
+        <div class="update-time" id="update-time"></div>
+      </div>
+    </header>
+
+    <div class="summary-bar" id="summary-bar">
+      <div class="summary-item">
+        <span class="summary-label">涨停数</span>
+        <span class="summary-value" id="total-count">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">连板数</span>
+        <span class="summary-value" id="consecutive-count">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">炸板率</span>
+        <span class="summary-value" id="break-rate">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">首板数</span>
+        <span class="summary-value" id="first-board-count">-</span>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <label>板块筛选：</label>
+        <select id="plate-filter">
+          <option value="">全部板块</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>连板筛选：</label>
+        <select id="board-filter">
+          <option value="">全部</option>
+          <option value="1">首板</option>
+          <option value="2">2连板</option>
+          <option value="3">3连板+</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <input type="text" id="search-input" placeholder="搜索股票名称/代码...">
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table id="stock-table">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-name sortable" data-sort="stock_chi_name">股票</th>
+            <th class="col-code">代码</th>
+            <th class="col-price sortable" data-sort="price">现价</th>
+            <th class="col-change sortable" data-sort="change_percent">涨幅</th>
+            <th class="col-days sortable" data-sort="limit_up_days">连板</th>
+            <th class="col-time sortable" data-sort="first_limit_up">首封</th>
+            <th class="col-break sortable" data-sort="break_limit_up_times">炸板</th>
+            <th class="col-turnover sortable" data-sort="turnover_ratio">换手率</th>
+            <th class="col-volratio sortable" data-sort="volume_bias_ratio">量比</th>
+            <th class="col-reason">涨停原因</th>
+          </tr>
+        </thead>
+        <tbody id="stock-tbody">
+        </tbody>
+      </table>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span>加载中...</span>
+    </div>
+    <div class="empty" id="empty" style="display:none">
+      <span>暂无数据</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
