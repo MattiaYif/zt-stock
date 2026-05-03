@@ -1,0 +1,330 @@
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1c2333;
+  --border: #30363d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --accent-red: #f85149;
+  --accent-red-bg: rgba(248, 81, 73, 0.1);
+  --accent-orange: #d29922;
+  --accent-blue: #58a6ff;
+  --accent-green: #3fb950;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-nav button {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.date-nav button:hover {
+  background: var(--border);
+}
+
+#date-select {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  min-width: 140px;
+}
+
+.update-time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Summary Bar */
+.summary-bar {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-red);
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-group label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.filter-group select,
+.filter-group input {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.filter-group input {
+  width: 180px;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+/* Table */
+.table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+#stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+#stock-table thead {
+  background: var(--bg-secondary);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+#stock-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  user-select: none;
+}
+
+#stock-table th.sortable {
+  cursor: pointer;
+}
+
+#stock-table th.sortable:hover {
+  color: var(--accent-blue);
+}
+
+#stock-table th.sort-asc::after {
+  content: " ▲";
+  color: var(--accent-blue);
+  font-size: 10px;
+}
+
+#stock-table th.sort-desc::after {
+  content: " ▼";
+  color: var(--accent-blue);
+  font-size: 10px;
+}
+
+#stock-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+#stock-table tbody tr {
+  transition: background 0.15s;
+}
+
+#stock-table tbody tr:hover {
+  background: var(--bg-tertiary);
+}
+
+/* Column widths */
+.col-rank { width: 40px; text-align: center; }
+.col-name { min-width: 80px; }
+.col-code { min-width: 80px; color: var(--text-muted); }
+.col-price { text-align: right; }
+.col-change { text-align: right; }
+.col-days { text-align: center; }
+.col-time { text-align: center; }
+.col-break { text-align: center; }
+.col-turnover { text-align: right; }
+.col-volratio { text-align: right; }
+.col-reason { min-width: 200px; white-space: normal; }
+
+/* Cell styles */
+.stock-name {
+  font-weight: 600;
+  color: var(--accent-red);
+}
+
+.change-positive {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.board-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.board-1 {
+  background: var(--accent-red-bg);
+  color: var(--accent-red);
+}
+
+.board-2 {
+  background: rgba(210, 153, 34, 0.15);
+  color: var(--accent-orange);
+}
+
+.board-3plus {
+  background: rgba(88, 166, 255, 0.15);
+  color: var(--accent-blue);
+}
+
+.break-count {
+  color: var(--accent-orange);
+  font-weight: 600;
+}
+
+.plate-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 1px 2px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: rgba(88, 166, 255, 0.1);
+  color: var(--accent-blue);
+  border: 1px solid rgba(88, 166, 255, 0.2);
+}
+
+.reason-text {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Loading & Empty states */
+.loading, .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+  gap: 12px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #app { padding: 12px; }
+  header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  .summary-bar { gap: 16px; padding: 12px; }
+  .summary-value { font-size: 16px; }
+  .toolbar { gap: 8px; }
+  .filter-group input { width: 140px; }
+  #stock-table { font-size: 12px; }
+  #stock-table td, #stock-table th { padding: 8px 6px; }
+}
